@@ -1991,16 +1991,22 @@ static inline int od_console_show_clients_callback(od_client_t *client,
 		return NOT_OK_RESPONSE;
 	}
 	/* addr */
-	od_getpeername(client->io.io, data, sizeof(data), 1, 0);
-	data_len = strlen(data);
-	rc = kiwi_be_write_data_row_add(stream, offset, data, data_len);
+	if (od_getpeername(client->io.io, data, sizeof(data), 1, 0) == 0) {
+		rc = kiwi_be_write_data_row_add(stream, offset, data,
+						strlen(data));
+	} else {
+		rc = kiwi_be_write_data_row_add(stream, offset, NULL, -1);
+	}
 	if (rc == NOT_OK_RESPONSE) {
 		return NOT_OK_RESPONSE;
 	}
 	/* port */
-	od_getpeername(client->io.io, data, sizeof(data), 0, 1);
-	data_len = strlen(data);
-	rc = kiwi_be_write_data_row_add(stream, offset, data, data_len);
+	if (od_getpeername(client->io.io, data, sizeof(data), 0, 1) == 0) {
+		rc = kiwi_be_write_data_row_add(stream, offset, data,
+						strlen(data));
+	} else {
+		rc = kiwi_be_write_data_row_add(stream, offset, NULL, -1);
+	}
 	if (rc == NOT_OK_RESPONSE) {
 		return NOT_OK_RESPONSE;
 	}
